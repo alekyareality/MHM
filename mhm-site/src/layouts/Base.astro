@@ -1,0 +1,66 @@
+---
+import '@fontsource/baloo-tamma-2/700.css';
+import '@fontsource/baloo-tamma-2/800.css';
+import '@fontsource-variable/anek-latin';
+import '@fontsource/yellowtail/400.css';
+import '@fontsource/playfair-display/800-italic.css';
+import '@fontsource/playfair-display/700.css';
+import '../styles/site.css';
+import { shop } from '../data/site.js';
+import WhatsAppChat from '../components/WhatsAppChat.astro';
+
+const { title, desc, path = '/', ld = [], noindex = false, bodyData = {}, image = '/share.jpg', imageAlt = `${shop.fullName}: Badami holige with almonds`, type = 'website' } = Astro.props;
+const site = Astro.site;
+const canonical = site && !noindex ? new URL(path, site).href : null;
+const share = site ? new URL(image, site).href : null;
+const graph = (Array.isArray(ld) ? ld : [ld]).filter(Boolean);
+const hide = shop.preview || noindex;
+---
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  <meta name="robots" content={hide ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  {canonical && !hide && <link rel="alternate" hreflang="en-IN" href={canonical} />}
+  {canonical && !hide && <link rel="alternate" hreflang="x-default" href={canonical} />}
+  <meta name="application-name" content={shop.name} />
+  <meta name="apple-mobile-web-app-title" content={shop.name} />
+  <meta name="theme-color" content="#512325" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="geo.region" content="IN-KA" />
+  <meta name="geo.placename" content={`Jayanagar, ${shop.city}`} />
+  <meta property="og:type" content={type} />
+  <meta property="og:site_name" content={shop.fullName} />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  {canonical && <meta property="og:url" content={canonical} />}
+  {share && <meta property="og:image" content={share} />}
+  {share && <meta property="og:image:type" content="image/jpeg" />}
+  {share && <meta property="og:image:width" content="1200" />}
+  {share && <meta property="og:image:height" content="630" />}
+  {share && <meta property="og:image:alt" content={imageAlt} />}
+  <meta name="twitter:card" content={share ? 'summary_large_image' : 'summary'} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={desc} />
+  {share && <meta name="twitter:image" content={share} />}
+  {share && <meta name="twitter:image:alt" content={imageAlt} />}
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  {graph.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+</head>
+<body {...bodyData}>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><filter id="brush" x="-3%" y="-6%" width="106%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7" result="n" /><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" /></filter></svg>
+  <slot />
+  <WhatsAppChat />
+  <script>import '../scripts/nav.js';</script>
+  <script>import '../scripts/box.js';</script>
+  <script>import '../scripts/chat.js';</script>
+  <script>import '../scripts/foot.js';</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+---
+const { name } = Astro.props;
+---
+<div class="buy" data-buy={name}>
+  <button type="button" class="add" aria-label={`Add ${name} to your box`}>Add</button>
+  <div class="step" role="group" aria-label={`${name} in your box`} hidden>
+    <button type="button" data-minus aria-label={`One less ${name}`}>−</button>
+    <output aria-live="polite">0</output>
+    <button type="button" data-plus aria-label={`One more ${name}`}>+</button>
+  </div>
+</div>

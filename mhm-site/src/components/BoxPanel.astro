@@ -1,0 +1,18 @@
+---
+import { shop } from '../data/site.js';
+---
+<section class="box" id="box" aria-labelledby="box-h">
+  <div>
+    <h2 id="box-h">Your box</h2>
+    <p>Make your list here, then {shop.whatsapp ? 'send it to us on WhatsApp' : 'copy it or show it at the counter'}. Nothing is ordered or paid for on this page.</p>
+  </div>
+  <div class="tray">
+    <p data-empty>The box is empty. <a href="/menu/">Open the menu</a> and tap Add on anything you like.</p>
+    <ul data-list></ul>
+    <p class="actions" data-box-actions hidden>
+      <button class="btn" type="button" data-send>{shop.whatsapp ? 'Send on WhatsApp' : 'Copy my list'}</button>
+      <button class="btn ghost" type="button" data-clear>Empty the box</button>
+    </p>
+    <p data-status role="status"></p>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+---
+import WaIcon from './WaIcon.astro';
+import { shop } from '../data/site.js';
+const { giant = false } = Astro.props;
+const address = `${shop.street}, ${shop.area}, ${shop.city}, ${shop.locality}, ${shop.state} ${shop.pin}`;
+const wa = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent('Hi, I would like to order from MHM Kuruk Thindi.')}`;
+const year = new Date().getFullYear();
+---
+<footer class="foot" data-foot>
+  <div class="rangoli" aria-hidden="true"></div>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <img class="foot-mark" data-r style="--i:0" src="/logo-sketch.svg" data-src="/logo-sketch.svg" width="112" height="112" alt="" data-foot-mark />
+      <p class="foot-line" data-r style="--i:1">Holige, sweets and crunchy kuruk thindi, made in Jayanagar.</p>
+      <p class="foot-actions" data-r style="--i:2">
+        <a class="btn dark" href={wa} target="_blank" rel="noopener"><WaIcon size={20} /> Order on WhatsApp</a>
+        <a class="btn ghost-dark" href={shop.maps} target="_blank" rel="noopener">Get directions</a>
+      </p>
+    </div>
+    <nav class="foot-col" aria-labelledby="fh-explore" data-r style="--i:2">
+      <h2 class="foot-h" id="fh-explore">Explore</h2>
+      <a href="/menu/">Menu</a><a href="/#treats">Pick your treat</a><a href="/#visit">Visit the shop</a><a href="/#reviews">Reviews</a>
+    </nav>
+    <div class="foot-col" data-r style="--i:3">
+      <h2 class="foot-h">Find us</h2>
+      <address>{shop.fullName}<br />{address}</address>
+      <a href={wa} target="_blank" rel="noopener">WhatsApp {shop.whatsappShow}</a>
+    </div>
+    <nav class="foot-col" aria-labelledby="fh-legal" data-r style="--i:4">
+      <h2 class="foot-h" id="fh-legal">Good to know</h2>
+      <a href="/privacy/">Privacy</a><a href="/terms/">Terms and allergy notice</a>
+      {shop.gstin && <p>GSTIN {shop.gstin}</p>}
+      {shop.fssai && <p>FSSAI licence {shop.fssai}</p>}
+    </nav>
+  </div>
+  {giant && <p class="giant" aria-hidden="true" data-giant><span style="--i:0">M</span><span style="--i:1">H</span><span style="--i:2">M</span></p>}
+  <p class="legal">© {year} {shop.fullName}</p>
+</footer>

@@ -1,0 +1,29 @@
+---
+import WaIcon from './WaIcon.astro';
+const { current = '', overlay = false, hasBox = false } = Astro.props;
+const boxHref = hasBox ? '#box' : '/menu/#box';
+const page = (id) => (current === id ? 'page' : undefined);
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" data-bar data-overlay={overlay ? '' : undefined}>
+  <a class="brand" href="/" aria-label="Madhu Holige Mane Kuruk Thindi, Jayanagar, home" aria-current={page('home')}>
+    <img class="mark" src="/logo-sketch.svg" width="60" height="60" alt="" />
+    <span class="words">
+      <b class="w-kn" lang="kn"><span>ಮಧು ಹೋಳಿಗೆ ಮನೆ</span> <span class="w-kn2">ಕುರುಕಲು ತಿಂಡಿ</span></b>
+      <span class="w-en">Madhu Holige Mane Kuruk Thindi</span>
+      <span class="w-loc"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Jayanagar</span>
+    </span>
+  </a>
+  <nav id="site-nav" aria-label="Main" data-nav>
+    <a class="nh" href="/" aria-current={page('home')}><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="nl">Home</span></a>
+    <a href="/menu/" aria-current={page('menu')}><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span class="nl">Menu</span></a>
+    <a href="/#treats"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span class="nl">Treats</span></a>
+    <a href="/#about"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 16v-4M12 8h.01" /></svg>About</a>
+    <a href="/#visit"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="nl">Visit</span></a>
+    <a href="/#reviews"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8Z"/></svg><span class="nl">Reviews</span></a>
+  </nav>
+  <div class="bar-end">
+    <a class="btn small ghost boxlink" href={boxHref}><svg class="bi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nl">Your box</span> <b data-count aria-live="polite">0</b></a>
+    <button class="btn small wa-btn" type="button" data-wa-open aria-haspopup="dialog" aria-expanded="false" aria-controls="wa-chat" aria-label="Chat on WhatsApp"><WaIcon size={20} /><span class="wa-t">Chat on WhatsApp</span></button>
+  </div>
+</header>

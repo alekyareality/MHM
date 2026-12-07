@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import heroRef from '../assets/hero-ref.webp';
+import aboutImg from '../assets/about-plates.webp';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Buy from '../components/Buy.astro';
+import BoxPanel from '../components/BoxPanel.astro';
+import WaIcon from '../components/WaIcon.astro';
+import { shop, categories, faqHome } from '../data/site.js';
+import { business, website, faq } from '../lib/schema.js';
+
+const files = import.meta.glob('../assets/food/*.png', { eager: true });
+const pic = (id) => files[`../assets/food/${id}.png`].default;
+const wa = (t) => `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent(t)}`;
+const title = `${shop.name}: holige and sweets in Jayanagar, Bengaluru`;
+const desc = `Holige, sweets and crunchy kuruk thindi from ${shop.fullName}, Jayanagar 9th Block, Bengaluru ${shop.pin}. See the menu and order on WhatsApp.`;
+const ld = [website(Astro.site), business(Astro.site), faq(faqHome)];
+---
+<Base title={title} desc={desc} path="/" ld={ld} bodyData={{ 'data-whatsapp': shop.whatsapp }}>
+  <Header current="home" overlay hasBox />
+
+  <a class="btn dock" href="#box" data-dock hidden>Your box <b data-count-dock>0</b></a>
+
+  <main id="main">
+    <section class="rh" id="top" data-hero>
+      <div class="rh-stage" data-stage>
+        <Image class="rh-img" src={heroRef} widths={[900, 1400, 1672]} sizes="100vw" alt="Holige with dry fruits, masala puri and sweets on black plates, on a wooden table" loading="eager" fetchpriority="high" />
+      </div>
+      <p class="rh-tag"><span>Traditional</span><span>Healthy</span><span>Delicious</span></p>
+      <h1 class="vh">Taste that Brings People Together: holige and sweets in Jayanagar, Bengaluru</h1>
+      <a class="rh-go" href="/menu/"><span>Explore Our Products</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></i></a>
+      <div class="rh-vid" data-vid role="group" aria-label="Short films: our crunchy mixture, holige and sweets">
+        <video class="rv on" data-v muted playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/video/hero-a.jpg" src="/video/hero-a.mp4"></video>
+        <video class="rv" data-v muted playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/video/hero-b.jpg" src="/video/hero-b.mp4"></video>
+        <div class="rv-prog" aria-hidden="true"><i><b data-prog></b></i><i><b data-prog></b></i></div>
+        <div class="rv-btns">
+          <button class="rv-ctl rv-snd" type="button" data-snd aria-pressed="false" aria-label="Turn sound on" title="Sound">
+            <svg class="ic-off" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" /><path d="m16 9.5 5 5M21 9.5l-5 5" /></svg>
+            <svg class="ic-on" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /></svg>
+          </button>
+          <button class="rv-ctl" type="button" data-vid-toggle aria-label="Pause video">
+            <svg class="ic-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></svg>
+            <svg class="ic-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="rh-trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l7-7" /></svg><span>Fresh<br />Ingredients</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8.5 14.5a4 4 0 0 0 7 0M9 10h.01M15 10h.01" /></svg><span>Authentic<br />Taste</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.4 1.9 3-.2 1 2.8 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-1 2.8-3-.2L12 21l-2.4-1.9-3 .2-1-2.8-2.4-1.8.9-2.9-.9-2.9 2.4-1.8 1-2.8 3 .2Z" /><path d="m9 12 2 2 4-4" /></svg><span>Premium<br />Quality</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" /></svg><span>Made with<br />Love</span></li>
+      </ul>
+    </section>
+
+    <section class="roll" data-roll aria-labelledby="roll-h">
+      <h2 id="roll-h">Rolled thin, round as home</h2>
+      <p>The rolling pin is part of our logo. Scroll, and watch it open up a holige.</p>
+      <div class="roll-stage">
+        <div class="dough" data-dough><Image src={pic('holige-classic')} widths={[500, 739]} sizes="(max-width: 800px) 94vw, 740px" alt="A golden holige with browned spots from the pan" /></div>
+        <i class="uncover" data-uncover aria-hidden="true"></i>
+        <div class="pin" data-pin aria-hidden="true"><i></i><b></b><i></i></div>
+      </div>
+    </section>
+
+    <section class="turn" id="treats" aria-labelledby="turn-h">
+      <h2 id="turn-h">Pick your treat</h2>
+      <div class="filters" role="group" aria-label="Category">
+        {categories.map((c, k) => (
+          <button type="button" data-cat-tab={c.id} aria-label={c.full} aria-pressed={k === 0 ? 'true' : 'false'}>{c.label}</button>
+        ))}
+        <button class="auto" type="button" data-treat-auto aria-label="Pause auto-play">
+          <svg class="ic-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2" /><rect x="14" y="5" width="4" height="14" rx="1.2" /></svg>
+          <svg class="ic-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>
+        </button>
+      </div>
+      <div class="turntable" data-turntable role="group" aria-roledescription="carousel" aria-label="Treats">
+        {categories.flatMap((c, k) => c.items.map((h, i) => (
+          <button class="spot" type="button" data-spot={i} data-cat={c.id} data-id={h.id} data-name={h.name} data-kn={h.kn} data-note={h.note} aria-label={`Show ${h.name}`} hidden={k !== 0}>
+            <Image src={pic(h.id)} widths={[320, 640]} sizes="(max-width: 800px) 70vw, 520px" alt="" />
+          </button>
+        )))}
+      </div>
+      <div class="chosen">
+        <button class="arrow" type="button" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <div aria-live="polite">
+          <h3 data-t-name>{categories[0].items[0].name}</h3>
+          <p><span lang="kn" data-t-kn>{categories[0].items[0].kn}</span><span data-t-note>{categories[0].items[0].note}</span></p>
+        </div>
+        <button class="arrow" type="button" data-next aria-label="Next"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+      <p class="center shelf-end"><button class="btn dark" type="button" data-add-current>Add to your box</button><a class="btn ghost-dark" href="/menu/">See the full menu</a></p>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-h">
+      <div class="about-copy">
+        <p class="about-eye"><i aria-hidden="true"></i><span>About MHM</span><i aria-hidden="true"></i></p>
+        <h2 id="about-h">A Place Where<br />Good Food Brings People Together</h2>
+        <p>At Madhu Holige Mane Kuruk Thindi, we serve delicious, hygienic and home style holige, sweets and snacks made with the finest ingredients. Enjoy the authentic taste that makes every bite special.</p>
+        <a class="btn dark" href="/#visit">Know More <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+      </div>
+      <div class="about-fig">
+        <Image src={aboutImg} widths={[640, 960, 1130]} sizes="(max-width: 900px) 100vw, 46vw" alt="A clay bowl heaped with crunchy kuruk thindi mixture on a wooden table" loading="lazy" />
+        <svg class="about-edge" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><linearGradient id="about-gold" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f7c75a" /><stop offset="1" stop-color="#d98a22" /></linearGradient></defs><path d="M18,372 C6,300 4,228 30,170 C56,110 120,70 200,56 C330,34 470,52 600,0" /><path d="M600,352 C470,378 330,392 200,388 C120,386 60,390 18,372" /></svg>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><clipPath id="about-cut" clipPathUnits="objectBoundingBox"><path d="M0.03,0.93 C0.01,0.75 0.007,0.57 0.05,0.425 C0.093,0.275 0.2,0.175 0.333,0.14 C0.55,0.085 0.783,0.13 1,0 L1,0.88 C0.783,0.945 0.55,0.98 0.333,0.97 C0.2,0.965 0.1,0.975 0.03,0.93 Z" /></clipPath></svg>
+    </section>
+
+    <BoxPanel />
+
+    <section class="visit" id="visit" aria-labelledby="visit-h">
+      <div>
+        <div class="sign">
+          <p class="sign-kn" lang="kn" aria-hidden="true">ಹೋಳಿಗೆ ಮನೆ</p>
+          <h2 id="visit-h">Find us in 9th Block</h2>
+        </div>
+        <address>{shop.fullName}<br />{shop.street}<br />{shop.area}<br />{shop.city}, {shop.locality}<br />{shop.state} {shop.pin}</address>
+        <p>WhatsApp <a href={wa('Hi, I have a question for MHM Kuruk Thindi.')} target="_blank" rel="noopener">{shop.whatsappShow}</a></p>
+        {shop.hours && <p>{shop.hours}</p>}
+        <p class="actions">
+          <a class="btn dark" href={shop.maps} target="_blank" rel="noopener">Open in Google Maps</a>
+          <a class="btn" href={wa('Hi, I have a question for MHM Kuruk Thindi.')} target="_blank" rel="noopener">Message on WhatsApp</a>
+          {shop.phone && <a class="btn" href={`tel:${shop.phone}`}>Call the shop</a>}
+        </p>
+      </div>
+      <div class="map" data-map data-src={`https://www.google.com/maps?q=${shop.lat},${shop.lng}&z=17&output=embed`}>
+        <Image src={pic('mysore-pak')} widths={[500, 800]} sizes="(max-width: 800px) 90vw, 600px" alt="Mysore pak pieces on a black plate" />
+        <button class="btn" type="button" data-load-map>Show the map here</button>
+      </div>
+    </section>
+
+    <section class="faq tone-paper" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Good to know</h2>
+      <div class="faq-list">
+        {faqHome.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+    </section>
+
+    <section class="reviews" id="reviews" aria-labelledby="reviews-h">
+      <h2 id="reviews-h">Reviews on Google</h2>
+      <p>Tried our holige? Rate us on Google Maps and help others in Jayanagar find us.</p>
+      <p class="stars" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map(() => (<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8Z" /></svg>))}
+      </p>
+      <p class="actions">
+        <a class="btn" href={shop.reviews} target="_blank" rel="noopener">Write a Google review</a>
+        <a class="btn ghost" href={shop.reviews} target="_blank" rel="noopener">Read reviews on Google</a>
+      </p>
+    </section>
+  </main>
+
+  <Footer giant />
+  <script>import '../scripts/site.js';</script>
+  <script>import '../scripts/hero.js';</script>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { shop } from '../data/site.js';
+
+// A plain, readable page: legal text, 404.
+const { title, desc, path, current = '', noindex = false, help = true } = Astro.props;
+const wa = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent('Hi, I have a question for MHM Kuruk Thindi.')}`;
+---
+<Base title={title} desc={desc} path={path} noindex={noindex}>
+  <Header current={current} />
+  <main id="main" class="doc">
+    <article><slot /></article>
+    {help && <aside class="doc-help" aria-labelledby="help-h">
+      <h2 id="help-h">Questions?</h2>
+      <p>Message us on WhatsApp and we will reply.</p>
+      <p class="actions"><a class="btn dark" href={wa} target="_blank" rel="noopener">Message on WhatsApp</a></p>
+    </aside>}
+  </main>
+  <Footer />
+</Base>

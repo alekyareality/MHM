@@ -1,0 +1,1 @@
+{"name":"mhm-kuruk-thindi","type":"module","private":true,"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"@fontsource-variable/anek-latin":"^5.3.0","@fontsource/baloo-tamma-2":"^5.3.0","@fontsource/playfair-display":"^5.3.0","@fontsource/yellowtail":"^5.3.0","astro":"^7.4.14","gsap":"^3.15.1","sharp":"^0.35.6"}}

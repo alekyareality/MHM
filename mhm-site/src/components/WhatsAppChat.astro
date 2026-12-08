@@ -6,8 +6,9 @@ import { shop } from '../data/site.js';
 const avatar = await getImage({ src: logo, width: 96, format: 'webp' });
 ---
 <button class="fab" type="button" data-wa-open aria-haspopup="dialog" aria-expanded="false" aria-controls="wa-chat" aria-label="Chat with MHM Kuruk Thindi on WhatsApp">
-  <WaIcon size={30} />
-  <span class="fab-count" data-fab-count hidden aria-hidden="true">0</span>
+  <span class="fab-ic"><WaIcon size={30} /><span class="fab-count" data-fab-count hidden aria-hidden="true">0</span></span>
+  <span class="fab-label" aria-hidden="true"><span class="fab-run"><span style="--i:0">Chat on WhatsApp</span><span style="--i:1">Order fresh holige</span><span style="--i:2">Festival and bulk orders</span><span style="--i:3">Today's prices?</span></span></span>
+  <span class="fab-shine" aria-hidden="true"></span>
 </button>
 <div class="chat" id="wa-chat" role="dialog" aria-modal="false" aria-labelledby="wa-title" tabindex="-1" hidden data-chat data-number={shop.whatsapp}>
   <div class="chat-head">

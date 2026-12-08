@@ -60,7 +60,6 @@ section[id]{scroll-margin-top:20px}
 .bar-end{display:flex;align-items:center;gap:8px}
 .boxlink .bi{display:none}
 .bar .nl{white-space:nowrap}
-.wa-btn{background:var(--wa);color:#fff;box-shadow:var(--sh-green)}
 .burger{display:none;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#ffffff1f;color:var(--paper);cursor:pointer}
 .burger path{transform-box:fill-box;transform-origin:center;transition:transform 220ms var(--out),opacity 160ms ease}
 .bar[data-open] .l1{transform:translateY(5px) rotate(45deg)}.bar[data-open] .l2{opacity:0}.bar[data-open] .l3{transform:translateY(-5px) rotate(-45deg)}
@@ -160,7 +159,6 @@ footer.foot .foot-col p{margin:6px 0 0;max-width:none;margin-inline:0;font-size:
  .bar .boxlink{position:relative;padding:4px 2px;min-width:52px;background:transparent;border-color:transparent;box-shadow:none;color:var(--paper)}
  .boxlink b{position:absolute;top:2px;right:2px;min-width:20px;height:20px;font-size:.75rem;background:var(--ghee);color:var(--ink)}
  .bar-end{gap:0}
- .wa-btn{display:none}
  .brand .mark{width:56px;height:56px}
  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;min-height:100svh;padding-top:calc(var(--bar-h) + 24px)}.hero-plate{align-self:center}
  .hero-plate{margin:28px -8px 0}.hero-copy p{font-size:var(--fs-body);margin-top:20px}.hero-copy .actions{margin-top:24px}
@@ -175,7 +173,7 @@ footer.foot .foot-col p{margin:6px 0 0;max-width:none;margin-inline:0;font-size:
  .btn.ghost:hover{background:#ffffff2e;border-color:#f5f5f4b3;box-shadow:none}
  .btn.dark:hover{background:var(--deep);box-shadow:inset 0 1px 0 #ffffff2e,0 2px 4px #24101166,0 16px 22px -12px #512325f2}
  .btn.ghost-dark:hover,.tray .btn.ghost:hover{background:#51232514;border-color:var(--maroon);box-shadow:none}
- .btn.wa-btn:hover,.btn.wa-go:hover{background:var(--wa-deep)}
+ .btn.wa-go:hover{background:var(--wa-deep)}
  .filters button:hover{background:#ffffff24;border-color:#f5f5f466}.filters button[aria-pressed=true]:hover{background:#ffc957}
  .add:hover{transform:translateY(-2px)}
  .btn:active,.add:active{transform:translateY(1px) scale(.97);box-shadow:var(--sh-press)}
@@ -228,7 +226,7 @@ html{scrollbar-color:var(--maroon) var(--paper)}
 /* ---------- WhatsApp: floating button and welcome chat ---------- */
 .fab{position:fixed;right:max(var(--m),env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:grid;place-items:center;width:60px;height:60px;border:0;border-radius:50%;background:var(--wa);color:#fff;cursor:pointer;box-shadow:0 12px 28px #0006,0 2px 6px #0004;transition:transform 160ms var(--out),background-color 160ms ease}
 .fab:active{transform:scale(.95)}
-.fab::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--wa);opacity:0;pointer-events:none;animation:ring 1.8s ease-out 2.2s 2}
+.fab::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:fab-pulse 3.2s ease-out 2s infinite}
 .fab[aria-expanded=true]::after{display:none}
 .fab-count{position:absolute;top:-4px;right:-4px;min-width:26px;height:26px;padding:0 6px;border-radius:99px;background:var(--ghee);color:var(--ink);font:700 var(--fs-small)/26px var(--text);text-align:center;box-shadow:0 0 0 3px var(--paper)}
 .chat{position:fixed;right:max(var(--m),env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 76px);z-index:41;display:flex;flex-direction:column;width:min(392px,calc(100vw - var(--m)*2));max-height:min(720px,calc(100svh - var(--bar-h) - 96px));border-radius:24px;overflow:hidden;background:#f3ebe5;color:var(--ink);box-shadow:0 28px 64px #000b,0 0 0 1px #2410112e;transform-origin:bottom right}
@@ -453,14 +451,14 @@ footer.foot{padding-top:clamp(72px,8vw,124px)}
 /* STAGE13 phase3: touch targets, tap behaviour, WhatsApp button clearance */
 .visit p a:not(.btn),[data-empty] a{display:inline-flex;align-items:center;min-height:44px}
 button,a,.arrow,.filters button,.qty button{touch-action:manipulation}
-@media (width<=360px){.fab{width:52px;height:52px;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.fab svg{width:26px;height:26px}}
+@media (width<=360px){.fab{width:52px;height:52px;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.fab svg{width:26px;height:26px}.fab-ic{width:52px;height:52px}}
 @media (width<=480px){.turn .center{padding-right:0}}
 
 /* STAGE14: shorter footer. Wordmark follows screen height, tighter padding, 2-up grid on phones, 4-up on landscape phones */
 footer.foot{padding-top:clamp(48px,5vw,72px)}
 .giant{font-size:clamp(72px,min(22vw,26svh),300px)}
 .foot.foot .giant{margin-top:clamp(16px,2.4vw,36px)}
-@media (width>=901px){footer.foot{padding-bottom:24px}}
+@media (width>=901px){footer.foot{padding-bottom:96px}}
 @media (width<=900px){
 .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
 .foot-grid>.foot-brand{grid-column:1/-1}
@@ -538,14 +536,12 @@ section.turn{scroll-margin-top:0}
   .bar nav a::after{display:none}
   .bar nav a[aria-current]{background:#7a1218;color:#fff4e0}
   .bar-end{justify-self:end}
-  .wa-btn{white-space:nowrap}
   .bar .boxlink{gap:10px;min-height:52px;padding:0 24px;background:transparent;border:2px solid #fbbf2c;color:#fbbf2c;box-shadow:none}
   .bar .boxlink .bi{display:block}
   .bar .boxlink b{background:#fbbf2c;color:var(--ink);min-width:24px;height:24px}
   .bar .boxlink:hover{background:#fbbf2c24;border-color:#fbbf2c;transform:none;box-shadow:none}
 }
 
-@media (901px<=width<=1440px){.wa-btn .wa-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.wa-btn{padding:0;width:52px;min-height:52px;border-radius:50%}}
 
 .brand .words{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0;margin-top:.95vw;padding-left:1.1vw;text-shadow:0 1px 10px #000b,0 0 2px #0008}
 .brand .words::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:2px;border-radius:2px;background:linear-gradient(#fbbf2c,#fbbf2c66)}
@@ -569,9 +565,15 @@ section.turn{scroll-margin-top:0}
 @media (width<=900px){
   .rh{display:flex;flex-direction:column;aspect-ratio:auto;height:auto;min-height:100svh;padding:var(--bar-h) 0 40px;overflow:visible}
   .rh-img{position:relative;inset:auto;height:auto;aspect-ratio:1672/941}
-  .rh-go{position:relative;left:auto;top:auto;width:auto;height:56px;margin:14px var(--m) 20px;padding:0 8px 0 28px;gap:16px;font-size:1.125rem;align-self:flex-start}
-  .rh-go i{width:40px;height:40px}
+  /* Explore + Swiggy share one row; if the screen is too narrow for both they wrap and stretch full width */
+  .rh-cta{order:3;display:flex;flex-wrap:wrap;gap:10px;margin:14px var(--m) 0}
+  .rh-go{position:relative;left:auto;top:auto;flex:1 1 auto;width:auto;height:52px;margin:0;padding:0 6px 0 20px;gap:10px;font-size:clamp(.8125rem,3.7vw,1.0625rem);white-space:nowrap}
+  .rh-go i{width:36px;height:36px}
+  .rh-sw{flex:1 1 auto;height:52px;min-height:0;padding:0 18px;gap:8px;font:700 clamp(.8125rem,3.7vw,1.0625rem)/1 var(--text);box-shadow:inset 0 1px 0 #ffffff59,0 .5rem 1rem -.5rem #000c}
+  .rh-sw svg{flex:none;width:20px;height:20px}
 }
+@media (width<=900px) and (width>=600px){.rh-go,.rh-sw{height:56px;font-size:1.125rem}.rh-go{flex-grow:0;padding-left:28px;gap:16px}.rh-go i{width:40px;height:40px}.rh-sw{flex-grow:0;padding:0 26px}}
+@media (width>=901px){.rh-cta{display:contents}.rh-sw{display:none}}
 
 
 /* ---------- brand name stays beside the logo at every width (logo badge carries no small print) ---------- */
@@ -654,7 +656,6 @@ section.turn{scroll-margin-top:0}
 @media (width>=1024px){.rh-tag{font-size:max(1.24vw,14px)}}
 @media (width<=900px){
   .rh-tag{position:static;transform:none;order:2;flex-wrap:wrap;justify-content:center;row-gap:6px;gap:.7em;margin:16px var(--m) 0;font-size:clamp(.8125rem,3.5vw,1rem);letter-spacing:.08em;text-shadow:none}
-  .rh-go{order:3}
 }
 
 
@@ -706,7 +707,9 @@ section.turn{scroll-margin-top:0}
 }
 @media (width<=900px){
   .rh-stage{position:relative;inset:auto;overflow:visible}
-  .rh-vid{display:block;order:4;margin:22px var(--m) auto;box-shadow:0 18px 36px -16px #000c}
+  .rh-vid{display:block;order:4;margin:20px var(--m) auto;box-shadow:0 18px 36px -16px #000c}
+  .rh-vid .rv-btns{top:8px;bottom:auto}
+  .rh-vid .rv-prog{right:16px}
   @media (width>=600px){.rh-vid{width:min(640px,calc(100% - 2*var(--m)));margin-inline:auto}}
 }
 @media (prefers-reduced-motion:reduce){
@@ -720,7 +723,6 @@ section.turn{scroll-margin-top:0}
 .rh.is-split::after,.about::before{content:"";position:absolute;left:0;right:0;height:clamp(26px,3.4vw,48px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f5f5f4' d='M0 48V26C180 4 360 2 540 20c220 22 440 20 640-4 110-12 190-10 260 0v36Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;pointer-events:none}
 .rh.is-split::after{bottom:-1px;z-index:2}
 @media (width<=900px){.rh::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f5f5f4' d='M0 48V26C180 4 360 2 540 20c220 22 440 20 640-4 110-12 190-10 260 0v36Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;pointer-events:none}}
-@media (width>=901px){.fab{display:none}}
 
 /* ---------- About ---------- */
 .about{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(24px,3.2vw,56px);padding-block:calc(var(--gap) + 12px);padding-inline:var(--m) 0;background:#fbf2df;overflow-x:clip;scroll-margin-top:calc(var(--bar-h) - 20px)}
@@ -760,12 +762,13 @@ section.turn{scroll-margin-top:0}
 @keyframes tt-in{from{opacity:0;transform:translateY(22px) scale(.96)}}
 @media(prefers-reduced-motion:reduce){.turntable,.chosen>div{transition:none}.turntable.swap-in{animation:none}.filters button[data-cat-tab]::after{transition:none}}
 
+@media (1200px<=width<=1279px){.bar .boxlink .nl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bar .boxlink{padding:0 14px}}
 /* Swiggy order button */
 .sw-btn{background:#fc8019;color:#fff;gap:.5em;white-space:nowrap}
-@media (901px<=width<=1440px){.bar .sw-btn .sw-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bar .sw-btn{padding:0;width:52px;min-height:52px;border-radius:50%;justify-content:center}}
+@media (901px<=width<=1439px){.bar .sw-btn .sw-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bar .sw-btn{padding:0;width:52px;min-height:52px;border-radius:50%;justify-content:center}}
 .sw-btn:hover{background:#e46f0e}
 .sw-btn:focus-visible{outline:3px solid #fff4e0;outline-offset:3px}
-@media (max-width:900px){.bar .sw-btn .sw-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bar .sw-btn{padding:0;width:44px;min-height:44px;border-radius:50%;justify-content:center}}
+@media (max-width:900px){.bar .sw-btn{display:none}}
 
 /* Header reading progress, photo hover zoom, smooth FAQ open (all off for reduced motion) */
 .bar-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ghee);transform-origin:left center;transform:scaleX(0);pointer-events:none;transition:opacity 200ms ease}
@@ -776,4 +779,28 @@ section.turn{scroll-margin-top:0}
   :root{interpolate-size:allow-keywords}
   .faq details::details-content{block-size:0;overflow:clip;transition:block-size 300ms cubic-bezier(.16,1,.3,1),content-visibility 300ms allow-discrete}
   .faq details[open]::details-content{block-size:auto}
+}
+
+/* ---------- floating WhatsApp button: shine sweep, soft pulse and a running placeholder. All screen sizes (the header button is gone). ---------- */
+.fab{overflow:visible}
+.fab-ic{position:relative;display:grid;place-items:center;width:60px;height:60px;flex:none}
+.fab-label{display:none}
+.fab-shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.fab-shine::before{content:"";position:absolute;top:-25%;bottom:-25%;left:0;width:38%;background:linear-gradient(100deg,#fff0,#ffffff6b 50%,#fff0);transform:translateX(-170%) skewX(-18deg);animation:fab-shine 4s ease-in-out 1.4s infinite}
+@keyframes fab-shine{0%{transform:translateX(-170%) skewX(-18deg)}38%,100%{transform:translateX(420%) skewX(-18deg)}}
+@keyframes fab-pulse{0%{box-shadow:0 0 0 0 #25d36685}65%,100%{box-shadow:0 0 0 20px #25d36600}}
+.fab[aria-expanded=true] .fab-shine{display:none}
+.fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* tablets and desktop: a pill with the running placeholder text. Phones keep the round button. */
+@media (width>=601px){
+  .fab{display:flex;align-items:center;width:auto;padding:0 24px 0 0;gap:2px;border-radius:99px}
+  .fab-label{display:block;font:700 1rem/1 var(--text);letter-spacing:.005em}
+  .fab-run{position:relative;display:block;width:12.4em;height:1.25em}
+  .fab-run span{position:absolute;inset:0;display:flex;align-items:center;white-space:nowrap;opacity:0;animation:fab-run 10s ease-in-out infinite;animation-delay:calc(var(--i)*2.5s - .6s)}
+  @keyframes fab-run{0%{opacity:0;transform:translateY(70%)}4%,21%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-70%)}}
+}
+@media (prefers-reduced-motion:reduce){
+  .fab-shine{display:none}
+  .fab-run span{animation:none!important;opacity:0}
+  .fab-run span:first-child{opacity:1}
 }

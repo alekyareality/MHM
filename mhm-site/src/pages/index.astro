@@ -30,7 +30,10 @@ const ld = [website(Astro.site), business(Astro.site), faq(faqHome)];
       </div>
       <p class="rh-tag"><span>Traditional</span><span>Healthy</span><span>Delicious</span></p>
       <h1 class="vh">Taste that Brings People Together: holige and sweets in Jayanagar, Bengaluru</h1>
-      <a class="rh-go" href="/menu/"><span>Explore Our Products</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></i></a>
+      <div class="rh-cta">
+        <a class="rh-go" href="/menu/"><span>Explore Our Products</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></i></a>
+        {shop.swiggy && <a class="btn sw-btn rh-sw" href={shop.swiggy} target="_blank" rel="noopener" aria-label="Order on Swiggy"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13.5h5"/></svg><span>Swiggy</span></a>}
+      </div>
       <div class="rh-vid" data-vid role="group" aria-label="Short films: our crunchy mixture, holige and sweets">
         <video class="rv on" data-v muted playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/video/hero-a.jpg" src="/video/hero-a.mp4"></video>
         <video class="rv" data-v muted playsinline preload="none" tabindex="-1" aria-hidden="true" poster="/video/hero-b.jpg" src="/video/hero-b.mp4"></video>

@@ -1,5 +1,6 @@
 ---
 import WaIcon from './WaIcon.astro';
+import { shop } from '../data/site.js';
 const { current = '', overlay = false, hasBox = false } = Astro.props;
 const boxHref = hasBox ? '#box' : '/menu/#box';
 const page = (id) => (current === id ? 'page' : undefined);
@@ -23,6 +24,7 @@ const page = (id) => (current === id ? 'page' : undefined);
     <a href="/#reviews"><svg class="ni" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8Z"/></svg><span class="nl">Reviews</span></a>
   </nav>
   <div class="bar-end">
+    {shop.swiggy && <a class="btn small sw-btn" href={shop.swiggy} target="_blank" rel="noopener" aria-label="Order on Swiggy" title="Order on Swiggy"><svg class="bi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13.5h5"/></svg><span class="sw-t">Order on Swiggy</span></a>}
     <a class="btn small ghost boxlink" href={boxHref}><svg class="bi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="nl">Your box</span> <b data-count aria-live="polite">0</b></a>
     <button class="btn small wa-btn" type="button" data-wa-open aria-haspopup="dialog" aria-expanded="false" aria-controls="wa-chat" aria-label="Chat on WhatsApp"><WaIcon size={20} /><span class="wa-t">Chat on WhatsApp</span></button>
   </div>

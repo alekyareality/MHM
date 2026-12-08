@@ -11,11 +11,12 @@ export const shop = {
   reviews: 'https://maps.app.goo.gl/2DCyvTz6sdM7WvAf8',   // same listing: Reviews tab and "Rate and review"
   fssai: '',                   // FSSAI licence number. Indian food sellers must display it: add it and it shows in the footer and Terms.
   legalUpdated: '5 December 2026', // shown on Privacy and Terms; change it whenever you edit them
-  updated: '2026-12-05',       // ISO date for sitemap lastmod. Change when page content changes.
+  updated: '2026-12-08',       // ISO date for sitemap lastmod. Change when page content changes.
   gstin: '29CVDPM4315G1ZL',    // from the client's screenshot. Confirm it should be shown.
   phone: '',                   // e.g. '+919800000000'  -> shows Call
   whatsapp: '917676472537',    // digits only, with country code -> box is sent to this number
   whatsappShow: '076764 72537', // as printed on the page
+  swiggy: 'https://www.swiggy.com/menu/1023384?source=sharing',                  // paste the shop's Swiggy page link here (https://www.swiggy.com/...) -> shows an Order on Swiggy button in the header and Visit section
   hours: '',                   // e.g. '9 am to 9:30 pm, every day'
 };
 

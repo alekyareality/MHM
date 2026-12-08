@@ -34,3 +34,12 @@ if (links.length && location.pathname === '/') {
   }, { rootMargin: '-35% 0px -55% 0px' });
   map.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
 }
+
+// Reading-progress hairline along the bottom edge of the header.
+if (bar && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const hair = document.createElement('i');
+  hair.className = 'bar-prog'; hair.setAttribute('aria-hidden', 'true'); bar.appendChild(hair);
+  let raf = 0;
+  const draw = () => { raf = 0; const h = document.documentElement.scrollHeight - innerHeight; hair.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+  addEventListener('scroll', () => { raf ||= requestAnimationFrame(draw); }, { passive: true }); draw();
+}

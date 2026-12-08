@@ -119,6 +119,7 @@ const ld = [website(Astro.site), business(Astro.site), faq(faqHome)];
         <p>WhatsApp <a href={wa('Hi, I have a question for MHM Kuruk Thindi.')} target="_blank" rel="noopener">{shop.whatsappShow}</a></p>
         {shop.hours && <p>{shop.hours}</p>}
         <p class="actions">
+          {shop.swiggy && <a class="btn sw-btn" href={shop.swiggy} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M9.5 13.5h5"/></svg>Order on Swiggy</a>}
           <a class="btn dark" href={shop.maps} target="_blank" rel="noopener">Open in Google Maps</a>
           <a class="btn" href={wa('Hi, I have a question for MHM Kuruk Thindi.')} target="_blank" rel="noopener">Message on WhatsApp</a>
           {shop.phone && <a class="btn" href={`tel:${shop.phone}`}>Call the shop</a>}

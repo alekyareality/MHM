@@ -759,3 +759,21 @@ section.turn{scroll-margin-top:0}
 .turntable.swap-in{animation:tt-in 700ms var(--out) both}
 @keyframes tt-in{from{opacity:0;transform:translateY(22px) scale(.96)}}
 @media(prefers-reduced-motion:reduce){.turntable,.chosen>div{transition:none}.turntable.swap-in{animation:none}.filters button[data-cat-tab]::after{transition:none}}
+
+/* Swiggy order button */
+.sw-btn{background:#fc8019;color:#fff;gap:.5em;white-space:nowrap}
+@media (901px<=width<=1440px){.bar .sw-btn .sw-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bar .sw-btn{padding:0;width:52px;min-height:52px;border-radius:50%;justify-content:center}}
+.sw-btn:hover{background:#e46f0e}
+.sw-btn:focus-visible{outline:3px solid #fff4e0;outline-offset:3px}
+@media (max-width:900px){.bar .sw-btn .sw-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bar .sw-btn{padding:0;width:44px;min-height:44px;border-radius:50%;justify-content:center}}
+
+/* Header reading progress, photo hover zoom, smooth FAQ open (all off for reduced motion) */
+.bar-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--ghee);transform-origin:left center;transform:scaleX(0);pointer-events:none;transition:opacity 200ms ease}
+.bar:not([data-scrolled]) .bar-prog{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .about-fig img{transition:transform 600ms cubic-bezier(.16,1,.3,1)}
+  .about-fig:hover img{transform:scale(1.025)}
+  :root{interpolate-size:allow-keywords}
+  .faq details::details-content{block-size:0;overflow:clip;transition:block-size 300ms cubic-bezier(.16,1,.3,1),content-visibility 300ms allow-discrete}
+  .faq details[open]::details-content{block-size:auto}
+}

@@ -101,7 +101,7 @@ const cats = $$('[data-cat-tab]').map((b) => b.dataset.catTab);
 const tabs = $$('[data-cat-tab]');
 const autoBtn = $('[data-treat-auto]');
 const STEP = 2000, HOLD = 9000, SHOW = 5;   // five plates in each category, then the next category
-let userStopped = still.matches, holdUntil = 0, onView = false, near = false, swapping = false;
+let userStopped = false, holdUntil = 0, onView = false, near = false, swapping = false;
 const paintAuto = () => {
   autoBtn.toggleAttribute('data-paused', userStopped);
   autoBtn.setAttribute('aria-label', userStopped ? 'Play auto-play' : 'Pause auto-play');
@@ -122,7 +122,7 @@ function nextCat() {
 function autoStep() {
   setTimeout(autoStep, STEP);
   if (userStopped || !onView || near || swapping || document.hidden || Date.now() < holdUntil) return;
-  if (steps >= Math.min(n, SHOW) - 1) nextCat(); else { steps++; turn(1); paintProg(); }
+  if (steps >= Math.min(n, SHOW) - 1) nextCat(); else { steps++; turn(1, still.matches); paintProg(); }
 }
 const section = $('#treats');
 new IntersectionObserver(([e]) => { onView = e.isIntersecting; if (onView) paintProg(); }, { threshold: 0.45 }).observe(section);
@@ -165,6 +165,9 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     if (!els.length) return;
     gsap.from(els, { y: 20, opacity: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 75%', once: true } });
   });
+  // about photo settles in; review stars pop in one by one
+  gsap.from('.about-fig img', { opacity: 0, scale: 1.06, duration: 1.1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.about-fig', start: 'top 80%', once: true } });
+  gsap.from('.stars svg', { scale: 0.4, opacity: 0, duration: 0.5, stagger: 0.09, ease: 'back.out(2)', clearProps: 'transform,opacity', scrollTrigger: { trigger: '.stars', start: 'top 88%', once: true } });
   return () => { document.documentElement.classList.remove('motion'); };
 });
 

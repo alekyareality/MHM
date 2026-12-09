@@ -1,6 +1,6 @@
 ---
 import WaIcon from './WaIcon.astro';
-import { shop } from '../data/site.js';
+import { shop, branches } from '../data/site.js';
 const { giant = false } = Astro.props;
 const address = `${shop.street}, ${shop.area}, ${shop.city}, ${shop.locality}, ${shop.state} ${shop.pin}`;
 const wa = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent('Hi, I would like to order from MHM Kuruk Thindi.')}`;
@@ -25,6 +25,9 @@ const year = new Date().getFullYear();
       <h2 class="foot-h">Find us</h2>
       <address>{shop.fullName}<br />{address}</address>
       <a href={wa} target="_blank" rel="noopener">WhatsApp {shop.whatsappShow}</a>
+      <p class="foot-branch"><strong>{branches[1].name} branch</strong><br />{branches[1].address}</p>
+      <a href={`tel:${branches[1].phone}`}>Call {branches[1].show}</a>
+      <a href={branches[1].maps} target="_blank" rel="noopener">{branches[1].name} directions</a>
     </div>
     <nav class="foot-col" aria-labelledby="fh-legal" data-r style="--i:4">
       <h2 class="foot-h" id="fh-legal">Good to know</h2>

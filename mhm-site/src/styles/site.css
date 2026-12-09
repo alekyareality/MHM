@@ -804,3 +804,40 @@ section.turn{scroll-margin-top:0}
   .fab-run span{animation:none!important;opacity:0}
   .fab-run span:first-child{opacity:1}
 }
+
+/* Photo cards on the menu (supplied photos with their own backgrounds, not cutouts) */
+.m-pic.photo{aspect-ratio:1/1;border-radius:20px;overflow:hidden;background:#0000000f}
+.m-pic.photo img{object-fit:cover;filter:none;border-radius:inherit}
+.tone-deep .m-pic.photo{box-shadow:0 14px 28px #0006}
+.tone-paper .m-pic.photo{box-shadow:0 14px 24px #24101133}
+/* Branch lists (About, Menu visit, Footer, Visit) */
+.branch-list{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:12px;font-size:var(--fs-small);line-height:1.5}
+.branch-list span{display:inline-block;margin-left:6px;padding:1px 10px;border:1.5px solid currentColor;border-radius:99px;font-size:.8125rem}
+.branch-list a{font-weight:650}
+.m-visit .branch-list{justify-items:center;text-align:center;margin:18px auto}
+.visit-branch{margin-top:18px}
+footer.foot .foot-col .foot-branch{margin-top:14px}
+
+/* Menu motion: transform and opacity only, reduced-motion safe */
+@media (prefers-reduced-motion:no-preference){
+  .m-grid>li{transition:opacity 480ms var(--out) var(--d,0ms),transform 560ms var(--out) var(--d,0ms)}
+  .m-grid>li.pre{opacity:0;transform:translateY(22px) scale(.96)}
+  .m-sec-head h2{position:relative;padding-bottom:14px}
+  .m-sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:3px;border-radius:2px;background:var(--ghee);transform:scaleX(0);transform-origin:left center;transition:transform 700ms var(--out) 120ms}
+  .m-sec.seen .m-sec-head h2::after{transform:scaleX(1)}
+  .m-pic.photo img{transition:transform 420ms var(--out)}
+  .m-pic.nudge{animation:mhm-nudge 220ms var(--out)}
+  @keyframes mhm-nudge{40%{transform:scale(1.045)}100%{transform:scale(1)}}
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover){
+  .m-grid>li:hover .m-pic.photo{transform:translateY(-4px)}
+  .m-grid>li:hover .m-pic.photo img{transform:scale(1.06)}
+}
+/* About branch cards slide in as the section scrolls into view (progressive enhancement, no JS) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .about .branch-list li{animation:mhm-branch-in linear both;animation-timeline:view();animation-range:entry 10% entry 70%}
+    @keyframes mhm-branch-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+  }
+}
+.m-txt .m-size{font-size:var(--fs-small);font-weight:650;color:var(--soft)}

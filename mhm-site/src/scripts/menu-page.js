@@ -43,3 +43,28 @@ function roll() {
 }
 addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(roll); } }, { passive: true });
 addEventListener('resize', roll); roll();
+
+// Motion. Content is visible by default: only cards still below the fold get the `pre` state, and a reveal fades them in as they arrive, staggered per batch.
+if (!calm.matches) {
+  const below = items.filter((li) => li.getBoundingClientRect().top > innerHeight);
+  below.forEach((li) => li.classList.add('pre'));
+  const rv = new IntersectionObserver((es) => {
+    let k = 0;
+    es.filter((e) => e.isIntersecting).forEach((e) => {
+      const li = e.target; rv.unobserve(li);
+      li.style.setProperty('--d', `${Math.min(k++, 5) * 60}ms`);
+      li.classList.remove('pre');
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  below.forEach((li) => rv.observe(li));
+}
+// Section rule draws once when the section first comes into view.
+const ro = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('seen'); ro.unobserve(e.target); } }), { threshold: 0.25 });
+secs.forEach((s) => ro.observe(s));
+// Add feedback: the picture gives a short nudge when something goes in the box.
+$$('.m-grid .add').forEach((b) => b.addEventListener('click', () => {
+  if (calm.matches) return;
+  const pic = b.closest('li').querySelector('.m-pic');
+  pic.classList.remove('nudge'); void pic.offsetWidth; pic.classList.add('nudge');
+  pic.addEventListener('animationend', () => pic.classList.remove('nudge'), { once: true });
+}));

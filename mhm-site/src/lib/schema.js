@@ -1,5 +1,5 @@
 // JSON-LD builders. Everything here describes things that are visible on the page.
-import { shop, holige, shelf } from '../data/site.js';
+import { shop, holige, shelf, extra } from '../data/site.js';
 const u = (site, p) => (site ? new URL(p, site).href : undefined);
 const clean = (o) => JSON.parse(JSON.stringify(o));
 export const ids = (site) => ({ biz: u(site, '/#shop'), web: u(site, '/#website') });
@@ -42,9 +42,14 @@ export function menu(site, photo) {
     provider: biz ? { '@id': biz } : undefined,
     hasMenuSection: [
       sec('Holige', 'Stuffed flatbread sweets, made in many fillings.', holige),
-      sec('Sweets', 'Mysore pak, badusha, karjikai and more.', shelf.filter((s) => s.type === 'sweet')),
-      sec('Undes and laddus', 'Rolled sweet balls of sesame, peanut, gram and puffed rice, plus boondi laddu.', shelf.filter((s) => s.type === 'unde')),
+      sec('Sweets', 'Mysore pak, badusha, karjikai and more.', [...shelf.filter((s) => s.type === 'sweet'), ...extra.filter((e) => e.type === 'sweet')]),
+      sec('Undes and laddus', 'Rolled sweet balls of sesame, peanut, gram and puffed rice, plus boondi laddu.', [...shelf.filter((s) => s.type === 'unde'), ...extra.filter((e) => e.type === 'unde')]),
       sec('Crunchy kuruk thindi', 'Chakli, mixture, chips and sandige.', shelf.filter((s) => s.type === 'savoury')),
+      sec('Chips and fried snacks', 'Banana chips, nippattu, kodubale, sev and vade.', extra.filter((e) => e.type === 'snack')),
+      sec('Mixtures and roasted', 'Chivda, mandakki, boondi mixture, roasted chana and peanuts.', extra.filter((e) => e.type === 'mix')),
+      sec('Pickles, podis and ghee', 'Pickles, thokku, chutney and bath powders, and desi ghee.', extra.filter((e) => e.type === 'pickle')),
+      sec('Papads and sandige', 'Rice, sabudana and hurli papad, and sandige.', extra.filter((e) => e.type === 'papad')),
+      sec('Rotti and ready to cook', 'Sajje and jolad rotti, and ottu shavige.', extra.filter((e) => e.type === 'rotti')),
     ],
   });
 }

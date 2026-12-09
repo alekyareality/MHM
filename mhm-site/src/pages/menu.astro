@@ -6,20 +6,28 @@ import Footer from '../components/Footer.astro';
 import Buy from '../components/Buy.astro';
 import BoxPanel from '../components/BoxPanel.astro';
 import WaIcon from '../components/WaIcon.astro';
-import { shop, holige, shelf, faqMenu } from '../data/site.js';
+import { shop, holige, shelf, extra, branches, faqMenu } from '../data/site.js';
 import { business, website, breadcrumbs, faq, menu as menuLd } from '../lib/schema.js';
 
 const files = import.meta.glob('../assets/food/*.png', { eager: true });
-const pic = (id) => files[`../assets/food/${id}.png`].default;
+const photos = import.meta.glob('../assets/menu/*.webp', { eager: true });
+const isPhoto = (id) => !!photos[`../assets/menu/${id}.webp`];
+const pic = (id) => (photos[`../assets/menu/${id}.webp`] || files[`../assets/food/${id}.png`]).default;
+const more = (type) => extra.filter((e) => e.type === type);
 const sections = [
   { id: 'holige', label: 'Holige', tone: 'paper', lead: 'Soft, thin, stuffed flatbread sweets. Nine fillings, from almond to chocolate.', items: holige.map((h) => ({ ...h, about: h.note })) },
-  { id: 'sweets', label: 'Sweets', tone: 'deep', lead: 'Mysore pak, badusha, karjikai and the sweets people come back for.', items: shelf.filter((s) => s.type === 'sweet') },
-  { id: 'undes', label: 'Undes and laddus', tone: 'paper', lead: 'Rolled by hand: sesame, peanut, gram, puffed rice and boondi.', items: shelf.filter((s) => s.type === 'unde') },
+  { id: 'sweets', label: 'Sweets', tone: 'deep', lead: 'Mysore pak, badusha, karjikai and the sweets people come back for.', items: [...shelf.filter((s) => s.type === 'sweet'), ...more('sweet')] },
+  { id: 'undes', label: 'Undes and laddus', tone: 'paper', lead: 'Rolled by hand: sesame, peanut, gram, puffed rice and boondi.', items: [...shelf.filter((s) => s.type === 'unde'), ...more('unde')] },
   { id: 'crunchy', label: 'Crunchy', tone: 'deep', lead: 'Kuruk thindi: chakli, mixture, chips and sandige for tea time.', items: shelf.filter((s) => s.type === 'savoury') },
+  { id: 'snacks', label: 'Chips and fried snacks', tone: 'paper', lead: 'Banana and jackfruit chips, muruku, chakli, nippattu, sev and Maddur vade.', items: more('snack') },
+  { id: 'mixtures', label: 'Mixtures and roasted', tone: 'deep', lead: 'Avalakki, mandakki, cornflakes mixture, khara boondi, dals and peanuts.', items: more('mix') },
+  { id: 'pickles', label: 'Pickles, podis and ghee', tone: 'paper', lead: 'Mango, lemon and avakaya pickle, thokku, chutney and bath powders, and desi ghee.', items: more('pickle') },
+  { id: 'papads', label: 'Papads and sandige', tone: 'deep', lead: 'Rice, sabudana and hurli papad, and sandige to fry at home.', items: more('papad') },
+  { id: 'rotti', label: 'Rotti and ready to cook', tone: 'paper', lead: 'Sajje and jolad rotti, and ottu shavige.', items: more('rotti') },
 ];
 const count = sections.reduce((n, s) => n + s.items.length, 0);
 const title = `Menu: holige, sweets and kuruk thindi | ${shop.name}`;
-const desc = `Every holige, sweet, unde and crunchy snack at ${shop.name}, Jayanagar 9th Block, Bengaluru. Build your box and send it on WhatsApp.`;
+const desc = `Every holige, sweet, unde, snack, pickle, papad and rotti at ${shop.name}, Jayanagar 9th Block, Bengaluru. Build your box and send it on WhatsApp.`;
 const site = Astro.site;
 const abs = (id) => (site ? new URL(pic(id).src, site).href : undefined);
 const ld = [website(site), business(site), breadcrumbs(site, [['Menu', '/menu/']]), menuLd(site, abs), faq(faqMenu)];
@@ -31,7 +39,7 @@ const ld = [website(site), business(site), breadcrumbs(site, [['Menu', '/menu/']
     <section class="m-hero">
       <div class="m-hero-copy">
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Menu</li></ol></nav>
-        <h1>Holige, sweets and kuruk thindi menu</h1>
+        <h1>Holige, sweets, snacks and kuruk thindi menu</h1>
         <p class="lead">{count} things from {shop.fullName}, Jayanagar. Tap Add to fill your box, then send it to us on WhatsApp.</p>
         <div class="finder" role="search">
           <label for="q">Search the menu</label>
@@ -57,9 +65,10 @@ const ld = [website(site), business(site), breadcrumbs(site, [['Menu', '/menu/']
         <ul class="m-grid">
           {s.items.map((i) => (
             <li data-item data-find={`${i.name} ${i.kn || ''} ${i.about || ''} ${(i.tags || []).join(' ')} ${s.label}`.toLowerCase()}>
-              <div class="m-pic"><Image src={pic(i.id)} widths={[320, 560]} sizes="(max-width: 700px) 46vw, (max-width: 1100px) 30vw, 22vw" alt={`${i.name} on a black plate`} /></div>
+              <div class:list={['m-pic', isPhoto(i.id) && 'photo']}><Image src={pic(i.id)} widths={[320, 560]} sizes="(max-width: 700px) 46vw, (max-width: 1100px) 30vw, 22vw" alt={isPhoto(i.id) ? i.name : `${i.name} on a black plate`} /></div>
               <div class="m-txt">
                 <h3>{i.name}</h3>
+                {i.size && <p class="m-size">{i.size}</p>}
                 {i.kn && <p class="kn" lang="kn">{i.kn}</p>}
                 {i.about && <p class="m-about">{i.about}</p>}
                 {i.tags && <p class="tags"><span class="sr-only">Contains: </span>{i.tags.map((t) => (<span class="tag">{t}</span>))}</p>}
@@ -84,6 +93,7 @@ const ld = [website(site), business(site), breadcrumbs(site, [['Menu', '/menu/']
     <section class="m-visit" aria-labelledby="mv-h">
       <h2 id="mv-h">Come and see the plates</h2>
       <address>{shop.street}, {shop.area}, {shop.city} {shop.pin}</address>
+      <ul class="branch-list">{branches.map((b) => (<li><strong>{b.name}</strong> <span>{b.tag}</span><br />{b.address}</li>))}</ul>
       <p class="actions"><a class="btn dark" href={shop.maps} target="_blank" rel="noopener">Get directions</a><a class="btn ghost-dark" href="/#visit">Shop details and map</a></p>
     </section>
   </main>

@@ -815,7 +815,7 @@ section.turn{scroll-margin-top:0}
 .branch-list span{display:inline-block;margin-left:6px;padding:1px 10px;border:1.5px solid currentColor;border-radius:99px;font-size:.8125rem}
 .branch-list a{font-weight:650}
 .m-visit .branch-list{justify-items:center;text-align:center;margin:18px auto}
-.visit-branch{margin-top:18px}
+.visit-branch{margin-top:16px}
 footer.foot .foot-col .foot-branch{margin-top:14px}
 
 /* Menu motion: transform and opacity only, reduced-motion safe */
@@ -841,3 +841,18 @@ footer.foot .foot-col .foot-branch{margin-top:14px}
   }
 }
 .m-txt .m-size{font-size:var(--fs-small);font-weight:650;color:var(--soft)}
+
+/* Outlets: one ruled list, the main shop first; phone and directions are the actions */
+.outlets{padding:var(--gap) var(--m)}
+.outlets h2{margin:0 0 6px}
+.outlets-lead{margin:0 0 clamp(24px,3vw,40px);color:var(--soft);font-size:var(--fs-lead)}
+.outlet-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--maroon)}
+.outlet{padding:28px 28px 8px 0;display:flex;flex-direction:column}
+.outlet+.outlet{padding-left:28px;border-left:1px solid #2410111f}
+.outlet h3{margin:0;font:700 var(--fs-title) var(--display);color:var(--maroon)}
+.outlet-tag{display:inline-block;margin-left:8px;padding:1px 10px;border:1.5px solid currentColor;border-radius:99px;font-size:.8125rem;font-weight:600;line-height:1.5;vertical-align:middle}
+.outlet address{margin:10px 0 20px;font-style:normal;font-size:var(--fs-body);line-height:1.55;max-width:34ch}
+.outlet .actions{margin-top:auto;padding-bottom:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.about-outlets{margin:0 0 24px;font-size:var(--fs-small);line-height:1.55}
+.about-outlets a{font-weight:650}
+@media(max-width:900px){.outlet-list{grid-template-columns:minmax(0,1fr)}.outlet,.outlet+.outlet{padding:24px 0 4px;border-left:0}.outlet+.outlet{border-top:1px solid #2410111f}}

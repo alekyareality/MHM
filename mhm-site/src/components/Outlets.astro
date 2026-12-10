@@ -1,0 +1,22 @@
+---
+import WaIcon from './WaIcon.astro';
+import { branches } from '../data/site.js';
+---
+<section class="outlets tone-paper" id="outlets" aria-labelledby="outlets-h">
+  <h2 id="outlets-h">Our outlets</h2>
+  <p class="outlets-lead">Visit or call the one nearest you.</p>
+  <div class="outlet-list">
+    {branches.map((b) => (
+      <article class="outlet">
+        <h3>{b.name} {b.tag === 'Main shop' && <span class="outlet-tag">Main shop</span>}</h3>
+        <address>{b.address}</address>
+        <p class="actions">
+          {b.phone
+            ? <a class="btn dark" href={`tel:${b.phone}`}>Call {b.show}</a>
+            : <a class="btn dark" href={`https://wa.me/${b.whatsapp}`} target="_blank" rel="noopener"><WaIcon size={20} /> WhatsApp {b.show}</a>}
+          <a class="btn ghost-dark" href={b.maps} target="_blank" rel="noopener">Directions<span class="sr-only"> to {b.name}</span></a>
+        </p>
+      </article>
+    ))}
+  </div>
+</section>

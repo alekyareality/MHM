@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Buy from '../components/Buy.astro';
 import BoxPanel from '../components/BoxPanel.astro';
+import Outlets from '../components/Outlets.astro';
 import WaIcon from '../components/WaIcon.astro';
 import { shop, holige, shelf, extra, branches, faqMenu } from '../data/site.js';
 import { business, website, breadcrumbs, faq, menu as menuLd } from '../lib/schema.js';
@@ -93,9 +94,9 @@ const ld = [website(site), business(site), breadcrumbs(site, [['Menu', '/menu/']
     <section class="m-visit" aria-labelledby="mv-h">
       <h2 id="mv-h">Come and see the plates</h2>
       <address>{shop.street}, {shop.area}, {shop.city} {shop.pin}</address>
-      <ul class="branch-list">{branches.map((b) => (<li><strong>{b.name}</strong> <span>{b.tag}</span><br />{b.address}</li>))}</ul>
       <p class="actions"><a class="btn dark" href={shop.maps} target="_blank" rel="noopener">Get directions</a><a class="btn ghost-dark" href="/#visit">Shop details and map</a></p>
     </section>
+    <Outlets />
   </main>
   <Footer />
   <script>import '../scripts/menu-page.js';</script>

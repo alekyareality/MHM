@@ -10,7 +10,7 @@ export const shop = {
   maps: 'https://maps.app.goo.gl/2DCyvTz6sdM7WvAf8',      // the shop's Google Maps listing (directions)
   reviews: 'https://maps.app.goo.gl/2DCyvTz6sdM7WvAf8',   // same listing: Reviews tab and "Rate and review"
   fssai: '',                   // FSSAI licence number. Indian food sellers must display it: add it and it shows in the footer and Terms.
-  legalUpdated: '5 December 2026', // shown on Privacy and Terms; change it whenever you edit them
+  legalUpdated: '10 December 2026', // shown on Privacy and Terms; change it whenever you edit them
   updated: '2026-12-08',       // ISO date for sitemap lastmod. Change when page content changes.
   gstin: '29CVDPM4315G1ZL',    // from the client's screenshot. Confirm it should be shown.
   phone: '',                   // e.g. '+919800000000'  -> shows Call
@@ -28,7 +28,7 @@ export const holige = [
   { id: 'holige-carrot', name: 'Carrot holige', kn: 'ಕ್ಯಾರೆಟ್ ಹೋಳಿಗೆ', note: 'Carrot', confirm: true },
   { id: 'holige-chocolate', name: 'Chocolate holige', kn: 'ಚಾಕೊಲೇಟ್ ಹೋಳಿಗೆ', note: 'Chocolate', confirm: true },
   { id: 'holige-bili', name: 'Bili holige', kn: 'ಬಿಳಿ ಹೋಳಿಗೆ', note: 'The plain white one', confirm: true },
-  { id: 'holige-green', name: 'Green holige', kn: 'ಗ್ರೀನ್ ಹೋಳಿಗೆ', note: 'Green', confirm: true },
+  { id: 'holige-green', name: 'Pineapple holige', kn: 'ಪೈನಾಪಲ್ ಹೋಳಿಗೆ', note: 'Pineapple', confirm: true },
   { id: 'holige-classic', name: 'Classic holige', kn: 'ಕ್ಲಾಸಿಕ್ ಹೋಳಿಗೆ', note: 'Golden, from the pan', confirm: true },
   { id: 'holige-orange', name: 'Orange holige', kn: 'ಆರೆಂಜ್ ಹೋಳಿಗೆ', note: 'Orange', confirm: true },
 ];
@@ -67,10 +67,11 @@ export const shelf = [
   { id: 'sandige', name: 'Sandige', type: 'savoury', confirm: true },
 ];
 
-// Branches. Jayanagar is the main shop (see shop above). JP Nagar phone, map link and street address confirmed by the client.
+// Branches. Jayanagar is the main shop (see shop above). All branch details confirmed by the client (Dec 2026).
 export const branches = [
   { id: 'jayanagar', name: 'Jayanagar 9th Block', tag: 'Main shop', address: `${shop.street}, ${shop.area}, ${shop.city} ${shop.pin}`, whatsapp: shop.whatsapp, show: shop.whatsappShow, maps: shop.maps },
-  { id: 'jp-nagar', name: 'JP Nagar', tag: 'Branch', address: '15, Kothnur, Gaurav Nagar, JP Nagar, Bengaluru 560078', phone: '+919108264019', show: '091082 64019', maps: 'https://maps.app.goo.gl/5c8Z4SUkaRxpXV1n8' },
+  { id: 'jp-nagar', name: 'JP Nagar', tag: 'Branch', address: '15, Kothnur, Gaurav Nagar, JP Nagar, Bengaluru, Karnataka 560078', phone: '+919108264019', show: '091082 64019', maps: 'https://maps.app.goo.gl/5c8Z4SUkaRxpXV1n8' },
+  { id: 'annapurneshwari-nagar', name: 'Annapurneshwari Nagar', tag: 'Branch', address: 'Chandrashekhara Layout, Annapurneshwari Nagar, Bengaluru, Karnataka 560091', phone: '+917338250053', show: '073382 50053', maps: 'https://maps.app.goo.gl/2iNMfpy3iBCAGzp79' },
 ];
 
 // Client's product list (names and photos from the client's WhatsApp, 9 Dec 2026). Not part of the home page rotation. type: sweet, unde, snack, mix, pickle, papad, rotti

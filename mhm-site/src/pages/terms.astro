@@ -1,6 +1,6 @@
 ---
 import Doc from '../layouts/Doc.astro';
-import { shop } from '../data/site.js';
+import { shop, branches } from '../data/site.js';
 
 const wa = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent('Hi, I have a question about the MHM Kuruk Thindi website terms.')}`;
 ---
@@ -12,6 +12,8 @@ const wa = `https://wa.me/${shop.whatsapp}?text=${encodeURIComponent('Hi, I have
 
   <h2>About us</h2>
   <p>{shop.fullName}, {shop.street}, {shop.area}, {shop.city}, {shop.locality}, {shop.state} {shop.pin}.{shop.gstin && ` GSTIN ${shop.gstin}.`}{shop.fssai && ` FSSAI licence ${shop.fssai}.`} WhatsApp: <a href={wa} target="_blank" rel="noopener">{shop.whatsappShow}</a>.</p>
+  <p>We also have branches. You can call them directly:</p>
+  <ul>{branches.slice(1).map((b) => (<li>{b.name}: {b.address}. Phone <a href={`tel:${b.phone}`}>{b.show}</a>.</li>))}</ul>
 
   <h2>What this site is</h2>
   <p>This is not an online shop. “Your box” is a way to prepare a list that you then send to us on WhatsApp or show at the counter. Adding something to the box does not reserve it.</p>

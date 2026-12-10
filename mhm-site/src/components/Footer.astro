@@ -25,9 +25,11 @@ const year = new Date().getFullYear();
       <h2 class="foot-h">Find us</h2>
       <address>{shop.fullName}<br />{address}</address>
       <a href={wa} target="_blank" rel="noopener">WhatsApp {shop.whatsappShow}</a>
-      <p class="foot-branch"><strong>{branches[1].name} branch</strong><br />{branches[1].address}</p>
-      <a href={`tel:${branches[1].phone}`}>Call {branches[1].show}</a>
-      <a href={branches[1].maps} target="_blank" rel="noopener">{branches[1].name} directions</a>
+      {branches.slice(1).map((b) => (<>
+        <p class="foot-branch"><strong>{b.name} branch</strong><br />{b.address}</p>
+        <a href={`tel:${b.phone}`}>Call {b.show}</a>
+        <a href={b.maps} target="_blank" rel="noopener">{b.name} directions</a>
+      </>))}
     </div>
     <nav class="foot-col" aria-labelledby="fh-legal" data-r style="--i:4">
       <h2 class="foot-h" id="fh-legal">Good to know</h2>
